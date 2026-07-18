@@ -1,4 +1,4 @@
-import { ensureDatabase } from "../../../db";
+import { createRsvpResponse } from "../../../lib/appwrite-server";
 
 type Submission = {
   firstName?: unknown;
@@ -38,17 +38,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const database = await ensureDatabase();
-    await database
-      .prepare(`
-        INSERT INTO rsvp_responses (first_name, last_name, phone, attendance)
-        VALUES (?, ?, ?, ?)
-      `)
-      .bind(firstName, lastName, phone, attendance)
-      .run();
+    await createRsvpResponse({ firstName, lastName, phone, attendance });
 
     return Response.json({ ok: true });
-  } catch {
+  } catch (error) {
+    console.error("Unable to save RSVP response to Appwrite", error);
     return Response.json({ message: "We couldn’t save your response. Please try again." }, { status: 503 });
   }
 }

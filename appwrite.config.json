@@ -1,0 +1,91 @@
+{
+  "projectId": "6a0b4638002a71c2b8ec",
+  "endpoint": "https://sfo.cloud.appwrite.io/v1",
+  "tablesDB": [
+    {
+      "$id": "6a5c0c4200164a709246",
+      "name": "RSVP",
+      "enabled": true
+    }
+  ],
+  "tables": [
+    {
+      "$id": "reception_details",
+      "$permissions": [],
+      "databaseId": "6a5c0c4200164a709246",
+      "name": "Reception Details",
+      "enabled": true,
+      "rowSecurity": false,
+      "columns": [
+        {
+          "key": "venueName",
+          "type": "varchar",
+          "required": true,
+          "array": false,
+          "size": 200,
+          "default": null,
+          "encrypt": false
+        },
+        {
+          "key": "address",
+          "type": "text",
+          "required": true,
+          "array": false,
+          "default": null,
+          "encrypt": false
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "$id": "rsvp_responses",
+      "$permissions": [],
+      "databaseId": "6a5c0c4200164a709246",
+      "name": "RSVP Responses",
+      "enabled": true,
+      "rowSecurity": false,
+      "columns": [
+        {
+          "key": "firstName",
+          "type": "varchar",
+          "required": true,
+          "array": false,
+          "size": 80,
+          "default": null,
+          "encrypt": false
+        },
+        {
+          "key": "lastName",
+          "type": "varchar",
+          "required": true,
+          "array": false,
+          "size": 80,
+          "default": null,
+          "encrypt": false
+        },
+        {
+          "key": "phone",
+          "type": "varchar",
+          "required": true,
+          "array": false,
+          "size": 30,
+          "default": null,
+          "encrypt": false
+        },
+        {
+          "key": "attendance",
+          "type": "string",
+          "required": true,
+          "array": false,
+          "default": null,
+          "format": "enum",
+          "elements": [
+            "attending",
+            "not_attending"
+          ]
+        }
+      ],
+      "indexes": []
+    }
+  ]
+}

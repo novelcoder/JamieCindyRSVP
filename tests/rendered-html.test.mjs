@@ -4,14 +4,16 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-test("includes the complete reception RSVP experience", async () => {
-  const [page, form, layout, schema, eventRoute, rsvpRoute] = await Promise.all([
+test("includes the complete Appwrite-backed RSVP experience", async () => {
+  const [page, form, layout, appwrite, eventRoute, rsvpRoute, envExample, config] = await Promise.all([
     readFile(new URL("app/page.tsx", root), "utf8"),
     readFile(new URL("app/rsvp-form.tsx", root), "utf8"),
     readFile(new URL("app/layout.tsx", root), "utf8"),
-    readFile(new URL("db/schema.ts", root), "utf8"),
+    readFile(new URL("lib/appwrite-server.ts", root), "utf8"),
     readFile(new URL("app/api/event/route.ts", root), "utf8"),
     readFile(new URL("app/api/rsvp/route.ts", root), "utf8"),
+    readFile(new URL(".env.example", root), "utf8"),
+    readFile(new URL("appwrite.config.json", root), "utf8"),
   ]);
 
   assert.match(page, /Jamie/);
@@ -24,13 +26,16 @@ test("includes the complete reception RSVP experience", async () => {
   assert.match(form, /phone/);
   assert.match(form, /not_attending/);
   assert.match(layout, /Wedding Reception RSVP/);
-  assert.match(schema, /receptionDetails/);
-  assert.match(schema, /rsvpResponses/);
-  assert.match(eventRoute, /reception_details/);
-  assert.match(rsvpRoute, /INSERT INTO rsvp_responses/);
+  assert.match(appwrite, /new TablesDB/);
+  assert.match(appwrite, /createRow/);
+  assert.match(appwrite, /listRows/);
+  assert.match(eventRoute, /getReceptionDetails/);
+  assert.match(rsvpRoute, /createRsvpResponse/);
+  assert.match(envExample, /RSVP_APPWRITE_API_KEY/);
+  assert.match(config, /6a0b4638002a71c2b8ec/);
+  assert.doesNotMatch(appwrite + eventRoute + rsvpRoute, /cloudflare:workers|D1Database|drizzle/i);
   assert.doesNotMatch(page + form + layout, /codex-preview|react-loading-skeleton/i);
 
   await access(new URL("public/og.jpg", root));
-  await access(new URL("drizzle/0000_lucky_vampiro.sql", root));
-  await access(new URL("dist/server/index.js", root));
+  await access(new URL(".next/BUILD_ID", root));
 });
