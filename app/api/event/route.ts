@@ -1,19 +1,10 @@
-import { ensureDatabase } from "../../../db";
+import { getReceptionDetails } from "../../../lib/appwrite-server";
 
 export async function GET() {
   try {
-    const database = await ensureDatabase();
-    const row = await database
-      .prepare("SELECT venue_name AS venueName, address FROM reception_details WHERE id = ?")
-      .bind(1)
-      .first<{ venueName: string; address: string }>();
-
-    if (!row || (!row.venueName && !row.address)) {
-      return Response.json(null);
-    }
-
-    return Response.json(row);
-  } catch {
+    return Response.json(await getReceptionDetails());
+  } catch (error) {
+    console.error("Unable to load reception details from Appwrite", error);
     return Response.json({ message: "Reception details are temporarily unavailable." }, { status: 503 });
   }
 }
