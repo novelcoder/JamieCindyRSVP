@@ -1,6 +1,6 @@
 import "server-only";
 
-import { Client, ID, Models, Query, TablesDB } from "node-appwrite";
+import { Client, Models, Query, TablesDB } from "node-appwrite";
 
 const endpoint = process.env.RSVP_APPWRITE_ENDPOINT || "https://sfo.cloud.appwrite.io/v1";
 const projectId = process.env.RSVP_APPWRITE_PROJECT_ID || "6a0b4638002a71c2b8ec";
@@ -18,6 +18,7 @@ type RsvpResponseRow = Models.Row & {
   lastName: string;
   phone: string;
   attendance: "attending" | "not_attending";
+  numberAttending: number;
 };
 
 function getTables() {
@@ -58,11 +59,12 @@ export async function createRsvpResponse(data: {
   lastName: string;
   phone: string;
   attendance: "attending" | "not_attending";
+  numberAttending: number;
 }) {
-  return getTables().createRow<RsvpResponseRow>({
+  return getTables().upsertRow<RsvpResponseRow>({
     databaseId,
     tableId: responsesTableId,
-    rowId: ID.unique(),
+    rowId: data.phone,
     data,
     permissions: [],
   });

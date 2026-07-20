@@ -12,6 +12,8 @@ A Next.js RSVP site backed by Appwrite TablesDB and ready for Appwrite Sites.
 
 The database tables intentionally have no public permissions. Browser requests go through the server-side Next.js API routes, which authenticate to Appwrite with a server API key.
 
+RSVP phone numbers are normalized to 10 digits and used as the Appwrite row ID. A later response from the same phone number updates that row instead of creating a duplicate. `numberAttending` is stored as an integer and is always set to `0` when the response is declining.
+
 ## Local setup
 
 1. Copy `.env.example` to `.env.local`.

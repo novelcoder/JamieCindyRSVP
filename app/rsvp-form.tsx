@@ -12,9 +12,15 @@ type Attendance = "attending" | "not_attending";
 export function RsvpForm() {
   const [venue, setVenue] = useState<Venue | null>(null);
   const [venueLoaded, setVenueLoaded] = useState(false);
-  const [attendance, setAttendance] = useState<Attendance>("attending");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [phone, setPhone] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
+
+  const phoneIsValid = phone.replace(/\D/g, "").length === 10;
+  const formCanSubmit = firstName.trim().length > 0 && lastName.trim().length > 0 && phoneIsValid;
+  const responseButtonsDisabled = !formCanSubmit || status === "submitting";
 
   useEffect(() => {
     let active = true;
@@ -38,15 +44,27 @@ export function RsvpForm() {
 
   async function submitRsvp(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (responseButtonsDisabled) return;
+
+    const formElement = event.currentTarget;
+
+    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const attendance = submitter?.value as Attendance | undefined;
+
+    if (attendance !== "attending" && attendance !== "not_attending") return;
+
     setStatus("submitting");
     setMessage("");
 
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     const payload = {
       firstName: String(form.get("firstName") ?? "").trim(),
       lastName: String(form.get("lastName") ?? "").trim(),
       phone: String(form.get("phone") ?? "").trim(),
       attendance,
+      numberAttending:
+        attendance === "attending" ? Number(form.get("numberAttending")) : 0,
     };
 
     try {
@@ -65,8 +83,10 @@ export function RsvpForm() {
           ? `Wonderful — we’ll save you a place, ${payload.firstName}.`
           : `Thank you for letting us know, ${payload.firstName}. We’ll miss you!`,
       );
-      event.currentTarget.reset();
-      setAttendance("attending");
+      formElement.reset();
+      setFirstName("");
+      setLastName("");
+      setPhone("");
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "Please try again.");
@@ -107,37 +127,28 @@ export function RsvpForm() {
             <p className="section-label">Kindly reply</p>
             <h2 id="rsvp-title">Will you join us?</h2>
 
-            <div className="attendance-choice" role="radiogroup" aria-label="Attendance">
-              <label className={attendance === "attending" ? "selected" : ""}>
-                <input
-                  type="radio"
-                  name="attendance"
-                  value="attending"
-                  checked={attendance === "attending"}
-                  onChange={() => setAttendance("attending")}
-                />
-                <span>Joyfully accepts</span>
-              </label>
-              <label className={attendance === "not_attending" ? "selected" : ""}>
-                <input
-                  type="radio"
-                  name="attendance"
-                  value="not_attending"
-                  checked={attendance === "not_attending"}
-                  onChange={() => setAttendance("not_attending")}
-                />
-                <span>Regretfully declines</span>
-              </label>
-            </div>
-
             <div className="field-row">
               <label>
                 <span>First name</span>
-                <input name="firstName" autoComplete="given-name" required maxLength={80} />
+                <input
+                  name="firstName"
+                  autoComplete="given-name"
+                  required
+                  maxLength={80}
+                  value={firstName}
+                  onChange={(event) => setFirstName(event.target.value)}
+                />
               </label>
               <label>
                 <span>Last name</span>
-                <input name="lastName" autoComplete="family-name" required maxLength={80} />
+                <input
+                  name="lastName"
+                  autoComplete="family-name"
+                  required
+                  maxLength={80}
+                  value={lastName}
+                  onChange={(event) => setLastName(event.target.value)}
+                />
               </label>
             </div>
 
@@ -151,14 +162,48 @@ export function RsvpForm() {
                 placeholder="(555) 555-5555"
                 required
                 maxLength={30}
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+              />
+            </label>
+
+            <label className="full-field">
+              <span>Number attending</span>
+              <input
+                name="numberAttending"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={5}
+                defaultValue={1}
+                required
               />
             </label>
 
             {status === "error" && <p className="form-error" role="alert">{message}</p>}
 
-            <button className="submit-button" type="submit" disabled={status === "submitting"}>
-              {status === "submitting" ? "Sending…" : "Send my RSVP"}
-            </button>
+            <p className="required-note">name and phone number required.</p>
+
+            <div className="response-buttons" aria-label="Submit RSVP response">
+              <button
+                type="submit"
+                name="attendance"
+                value="attending"
+                disabled={responseButtonsDisabled}
+                tabIndex={responseButtonsDisabled ? -1 : 0}
+              >
+                Joyfully accepts
+              </button>
+              <button
+                type="submit"
+                name="attendance"
+                value="not_attending"
+                disabled={responseButtonsDisabled}
+                tabIndex={responseButtonsDisabled ? -1 : 0}
+              >
+                Regretfully declines
+              </button>
+            </div>
           </form>
         )}
       </section>

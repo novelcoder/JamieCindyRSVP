@@ -240,15 +240,14 @@ input[type="radio"] {
   background: var(--paper);
 }
 
-.attendance-choice {
+.response-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.7rem;
-  margin: 1.65rem 0 1.5rem;
+  margin-top: 1.4rem;
 }
 
-.attendance-choice label {
-  position: relative;
+.response-buttons button {
   display: flex;
   min-height: 3.2rem;
   align-items: center;
@@ -256,30 +255,29 @@ input[type="radio"] {
   padding: 0.75rem;
   border: 1px solid var(--line);
   color: #596259;
+  background: #fffefa;
   cursor: pointer;
   font-size: 0.82rem;
   text-align: center;
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }
 
-.attendance-choice label:hover {
+.response-buttons button:hover:not(:disabled) {
   border-color: var(--sage);
-}
-
-.attendance-choice label.selected {
-  border-color: var(--moss);
   color: var(--paper);
   background: var(--moss);
 }
 
-.attendance-choice input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
+.response-buttons button:disabled {
+  border-color: #d7d5cc;
+  color: #999991;
+  background: #ecebe6;
+  cursor: not-allowed;
+  opacity: 1;
+  pointer-events: none;
 }
 
-.attendance-choice label:has(input:focus-visible) {
+.response-buttons button:focus-visible {
   outline: 3px solid rgb(182 109 80 / 0.35);
   outline-offset: 2px;
 }
@@ -333,41 +331,21 @@ input[type="radio"] {
   color: #a5a69f;
 }
 
-.submit-button {
-  width: 100%;
-  min-height: 3.2rem;
-  margin-top: 1.4rem;
-  border: 1px solid var(--moss);
-  color: white;
-  background: var(--moss);
-  cursor: pointer;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: transform 150ms ease, background 150ms ease;
-}
-
-.submit-button:hover:not(:disabled) {
-  background: #3f533f;
-  transform: translateY(-1px);
-}
-
-.submit-button:focus-visible,
 .text-button:focus-visible {
   outline: 3px solid rgb(182 109 80 / 0.35);
   outline-offset: 3px;
-}
-
-.submit-button:disabled {
-  cursor: wait;
-  opacity: 0.7;
 }
 
 .form-error {
   margin: 0.8rem 0 0;
   color: #9a3f30;
   font-size: 0.82rem;
+}
+
+.required-note {
+  margin: 1rem 0 -0.75rem;
+  color: #b42318;
+  font-size: 0.56rem;
 }
 
 .success-panel {
@@ -454,7 +432,7 @@ footer {
     letter-spacing: 0.1em;
   }
 
-  .attendance-choice,
+  .response-buttons,
   .field-row {
     grid-template-columns: 1fr;
   }
