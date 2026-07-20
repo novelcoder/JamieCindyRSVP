@@ -5,7 +5,7 @@ import test from "node:test";
 const root = new URL("../", import.meta.url);
 
 test("includes the complete Appwrite-backed RSVP experience", async () => {
-  const [page, form, layout, appwrite, eventRoute, rsvpRoute, envExample, config] = await Promise.all([
+  const [page, form, layout, appwrite, eventRoute, rsvpRoute, envExample, config, css] = await Promise.all([
     readFile(new URL("app/page.tsx", root), "utf8"),
     readFile(new URL("app/rsvp-form.tsx", root), "utf8"),
     readFile(new URL("app/layout.tsx", root), "utf8"),
@@ -14,12 +14,21 @@ test("includes the complete Appwrite-backed RSVP experience", async () => {
     readFile(new URL("app/api/rsvp/route.ts", root), "utf8"),
     readFile(new URL(".env.example", root), "utf8"),
     readFile(new URL("appwrite.config.json", root), "utf8"),
+    readFile(new URL("app/globals.css", root), "utf8"),
   ]);
 
   assert.match(page, /Jamie/);
   assert.match(page, /Cindy/);
   assert.match(page, /October/);
   assert.match(page, /6:00 PM/);
+  assert.match(css, /\/images\/glacial-till\.jpg/);
+  assert.match(css, /\/images\/am-fm-band\.jpg/);
+  assert.match(form, /Live music by/);
+  assert.match(form, /AM\/FM/);
+  assert.match(form, /light appetizers/);
+  assert.match(form, /dancing all night long/);
+  assert.doesNotMatch(form, /Dinner/);
+  assert.doesNotMatch(page, /band-snapshot/);
   assert.match(form, /Will you join us\?/);
   assert.match(form, /firstName/);
   assert.match(form, /lastName/);
@@ -55,5 +64,7 @@ test("includes the complete Appwrite-backed RSVP experience", async () => {
   assert.doesNotMatch(page + form + layout, /codex-preview|react-loading-skeleton/i);
 
   await access(new URL("public/og.jpg", root));
+  await access(new URL("public/images/glacial-till.jpg", root));
+  await access(new URL("public/images/am-fm-band.jpg", root));
   await access(new URL(".next/BUILD_ID", root));
 });
