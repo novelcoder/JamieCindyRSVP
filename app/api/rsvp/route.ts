@@ -5,10 +5,20 @@ type Submission = {
   lastName?: unknown;
   phone?: unknown;
   attendance?: unknown;
+  numberAttending?: unknown;
 };
 
 function cleanText(value: unknown, maxLength: number) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
+
+function normalizePhoneNumber(value: string) {
+  const digits = value.replace(/\D/g, "");
+
+  if (digits.length === 10) return digits;
+  if (digits.length === 11 && digits.startsWith("1")) return digits.slice(1);
+
+  return null;
 }
 
 export async function POST(request: Request) {
@@ -22,23 +32,35 @@ export async function POST(request: Request) {
 
   const firstName = cleanText(body.firstName, 80);
   const lastName = cleanText(body.lastName, 80);
-  const phone = cleanText(body.phone, 30);
+  const phone = normalizePhoneNumber(cleanText(body.phone, 30));
   const attendance = body.attendance;
 
   if (!firstName || !lastName || !phone) {
-    return Response.json({ message: "Please enter your name and phone number." }, { status: 400 });
+    return Response.json(
+      { message: "Please enter your name and a valid 10-digit phone number." },
+      { status: 400 },
+    );
   }
 
   if (attendance !== "attending" && attendance !== "not_attending") {
     return Response.json({ message: "Please choose whether you’ll be attending." }, { status: 400 });
   }
 
-  if (phone.replace(/\D/g, "").length < 7) {
-    return Response.json({ message: "Please enter a valid phone number." }, { status: 400 });
+  const requestedNumberAttending = Number(body.numberAttending);
+  const numberAttending = attendance === "not_attending" ? 0 : requestedNumberAttending;
+
+  if (
+    attendance === "attending" &&
+    (!Number.isInteger(numberAttending) || numberAttending < 1 || numberAttending > 5)
+  ) {
+    return Response.json(
+      { message: "Please enter how many people will be attending." },
+      { status: 400 },
+    );
   }
 
   try {
-    await createRsvpResponse({ firstName, lastName, phone, attendance });
+    await createRsvpResponse({ firstName, lastName, phone, attendance, numberAttending });
 
     return Response.json({ ok: true });
   } catch (error) {
