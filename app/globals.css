@@ -83,9 +83,11 @@ input[type="radio"] {
 }
 
 .invitation {
+  --invitation-gutter: clamp(1.25rem, 5vw, 5.25rem);
+
   width: min(100%, 70rem);
   margin: 0 auto;
-  padding: clamp(2.25rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 5.25rem) clamp(1.5rem, 4vw, 3.5rem);
+  padding: 0 var(--invitation-gutter) clamp(1.5rem, 4vw, 3.5rem);
   border: 1px solid rgb(79 101 79 / 0.18);
   background: rgb(255 253 248 / 0.9);
   box-shadow: 0 1.5rem 5rem rgb(47 53 42 / 0.1);
@@ -93,7 +95,22 @@ input[type="radio"] {
 }
 
 .hero {
+  position: relative;
+  display: grid;
+  min-height: clamp(24rem, 52vw, 34rem);
+  align-content: center;
+  margin-inline: calc(var(--invitation-gutter) * -1);
+  padding: clamp(3rem, 8vw, 6rem) var(--invitation-gutter);
+  color: var(--paper);
+  background:
+    linear-gradient(180deg, rgb(22 28 22 / 0.48), rgb(22 28 22 / 0.68)),
+    url("/images/glacial-till.jpg") center 56% / cover no-repeat;
+  box-shadow: inset 0 -4rem 6rem rgb(16 20 16 / 0.18);
   text-align: center;
+}
+
+.hero .eyebrow {
+  color: #f1c6b5;
 }
 
 .eyebrow,
@@ -117,6 +134,7 @@ input[type="radio"] {
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: -0.055em;
+  text-shadow: 0 2px 1.5rem rgb(0 0 0 / 0.45);
 }
 
 .hero h1 span:not(.ampersand) {
@@ -124,14 +142,14 @@ input[type="radio"] {
 }
 
 .hero .ampersand {
-  color: var(--clay);
+  color: #efb89f;
   font-size: 0.58em;
   font-style: italic;
 }
 
 .occasion {
   margin: 0;
-  color: var(--moss);
+  color: #f7f1e7;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   font-style: italic;
@@ -143,7 +161,7 @@ input[type="radio"] {
   align-items: center;
   gap: clamp(1rem, 3vw, 2.4rem);
   margin-top: 2rem;
-  color: var(--moss);
+  color: #f7f1e7;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -155,9 +173,10 @@ input[type="radio"] {
   width: 3.75rem;
   height: 3.75rem;
   place-items: center;
-  border: 1px solid var(--sage);
+  border: 1px solid rgb(255 253 248 / 0.68);
   border-radius: 50%;
-  color: var(--ink);
+  color: var(--paper);
+  background: rgb(27 35 27 / 0.28);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.7rem;
   font-weight: 400;
@@ -214,7 +233,7 @@ input[type="radio"] {
 
 .details-card address,
 .details-card .muted,
-.dress-note {
+.celebration-note {
   margin: 0;
   color: #5d685d;
   font-size: 0.9rem;
@@ -230,14 +249,27 @@ input[type="radio"] {
   background: var(--sage);
 }
 
-.dress-note {
+.celebration-note {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
 }
 
 .form-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: clamp(1.5rem, 4vw, 2.8rem);
-  background: var(--paper);
+  background: #f3eadb;
+}
+
+.form-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.35rem;
+  background: url("/images/am-fm-band.jpg") center / cover no-repeat;
+  content: "";
+  filter: grayscale(1) sepia(1) saturate(0.65) contrast(0.82);
+  opacity: 0.28;
 }
 
 .response-buttons {
@@ -399,8 +431,15 @@ footer {
   }
 
   .invitation {
+    --invitation-gutter: clamp(1.1rem, 5vw, 2rem);
+
     border: 0;
     box-shadow: none;
+  }
+
+  .hero {
+    min-height: 26rem;
+    background-position: 52% 52%;
   }
 
   .hero h1 {

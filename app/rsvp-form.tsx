@@ -108,7 +108,10 @@ export function RsvpForm() {
           </p>
         )}
         <div className="details-rule" />
-        <p className="dress-note">Dinner, dancing, and very good company.</p>
+        <p className="celebration-note">
+          Live music by AM/FM begins at 6:00 PM. Enjoy light appetizers, desserts, drinks, and
+          dancing all night long.
+        </p>
       </aside>
 
       <section className="form-card" aria-labelledby="rsvp-title">
