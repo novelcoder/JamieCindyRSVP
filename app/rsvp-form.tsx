@@ -1,17 +1,14 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
-
-type Venue = {
-  venueName: string;
-  address: string;
-};
+import { FormEvent, useState } from "react";
 
 type Attendance = "attending" | "not_attending";
 
+const venueName = "Glacial Till";
+const venueAddress = "344 S 2nd Rd, Bennet, NE 68317";
+const venueMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueAddress)}`;
+
 export function RsvpForm() {
-  const [venue, setVenue] = useState<Venue | null>(null);
-  const [venueLoaded, setVenueLoaded] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
@@ -21,26 +18,6 @@ export function RsvpForm() {
   const phoneIsValid = phone.replace(/\D/g, "").length === 10;
   const formCanSubmit = firstName.trim().length > 0 && lastName.trim().length > 0 && phoneIsValid;
   const responseButtonsDisabled = !formCanSubmit || status === "submitting";
-
-  useEffect(() => {
-    let active = true;
-
-    fetch("/api/event")
-      .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then((data: Venue | null) => {
-        if (active) setVenue(data);
-      })
-      .catch(() => {
-        if (active) setVenue(null);
-      })
-      .finally(() => {
-        if (active) setVenueLoaded(true);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   async function submitRsvp(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -97,16 +74,37 @@ export function RsvpForm() {
     <div className="content-grid">
       <aside className="details-card" aria-live="polite">
         <p className="section-label">The celebration</p>
-        <h2>{venue?.venueName || "Venue details coming soon"}</h2>
-        {venue?.address ? (
-          <address>{venue.address}</address>
-        ) : (
-          <p className="muted">
-            {venueLoaded
-              ? "Please check back for the reception address."
-              : "Loading reception details…"}
+        <h2>{venueName}</h2>
+        <div className="venue-actions">
+          <a
+            className="venue-map-link"
+            href={venueMapUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open a map to ${venueName} at ${venueAddress}`}
+          >
+            <span className="map-pin" aria-hidden="true" />
+            <span>
+              <address>{venueAddress}</address>
+              <small>Open in Google Maps</small>
+            </span>
+          </a>
+          <a className="calendar-link" href="/jamie-cindy-reception.ics">
+            <span className="calendar-icon" aria-hidden="true" />
+            <span>
+              <time dateTime="2026-10-23T18:00:00">October 23, 2026 at 6:00</time>
+              <span className="calendar-action">Add to calendar</span>
+            </span>
+          </a>
+        </div>
+        <div className="details-rule" />
+        <section className="guest-request" aria-labelledby="guest-request-title">
+          <p className="section-label" id="guest-request-title">A small request</p>
+          <p>
+            We kindly ask that guests bring no cards or gifts. Your presence is more than enough,
+            and we look forward to sharing the evening with you.
           </p>
-        )}
+        </section>
         <div className="details-rule" />
         <p className="celebration-note">
           Live music by AM/FM begins at 6:00 PM. Enjoy light appetizers, desserts, drinks, and
