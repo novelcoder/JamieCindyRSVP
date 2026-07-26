@@ -19,6 +19,9 @@ test("includes the complete RSVP experience with a hardcoded venue", async () =>
 
   assert.match(page, /Jamie/);
   assert.match(page, /Cindy/);
+  assert.match(page, /href="#rsvp-form"/);
+  assert.match(page, /Send RSVP/);
+  assert.match(form, /id="rsvp-form"/);
   assert.match(page, /October/);
   assert.match(page, /6:00 PM/);
   assert.match(css, /\/images\/glacial-till\.jpg/);

@@ -19,6 +19,9 @@ export default function Home() {
             <strong>23</strong>
             <span>6:00 PM</span>
           </div>
+          <a className="hero-rsvp-link" href="#rsvp-form">
+            Send RSVP
+          </a>
         </header>
 
         <section className="couple-gallery" aria-label="Jamie and Cindy photos">
