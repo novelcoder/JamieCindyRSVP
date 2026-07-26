@@ -1,17 +1,11 @@
 import "server-only";
 
-import { Client, Models, Query, TablesDB } from "node-appwrite";
+import { Client, Models, TablesDB } from "node-appwrite";
 
 const endpoint = process.env.RSVP_APPWRITE_ENDPOINT || "https://sfo.cloud.appwrite.io/v1";
 const projectId = process.env.RSVP_APPWRITE_PROJECT_ID || "6a0b4638002a71c2b8ec";
 const databaseId = process.env.RSVP_APPWRITE_DATABASE_ID || "6a5c0c4200164a709246";
-const receptionTableId = process.env.RSVP_APPWRITE_RECEPTION_TABLE_ID || "reception_details";
 const responsesTableId = process.env.RSVP_APPWRITE_RESPONSES_TABLE_ID || "rsvp_responses";
-
-type ReceptionDetailsRow = Models.Row & {
-  venueName: string;
-  address: string;
-};
 
 type RsvpResponseRow = Models.Row & {
   firstName: string;
@@ -34,24 +28,6 @@ function getTables() {
     .setKey(apiKey);
 
   return new TablesDB(client);
-}
-
-export async function getReceptionDetails() {
-  const result = await getTables().listRows<ReceptionDetailsRow>({
-    databaseId,
-    tableId: receptionTableId,
-    queries: [Query.limit(1)],
-    total: false,
-    ttl: 0,
-  });
-
-  const row = result.rows[0];
-  if (!row || (!row.venueName && !row.address)) return null;
-
-  return {
-    venueName: row.venueName,
-    address: row.address,
-  };
 }
 
 export async function createRsvpResponse(data: {

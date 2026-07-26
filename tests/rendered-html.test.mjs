@@ -4,17 +4,17 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-test("includes the complete Appwrite-backed RSVP experience", async () => {
-  const [page, form, layout, appwrite, eventRoute, rsvpRoute, envExample, config, css] = await Promise.all([
+test("includes the complete RSVP experience with a hardcoded venue", async () => {
+  const [page, form, layout, appwrite, rsvpRoute, envExample, config, css, calendar] = await Promise.all([
     readFile(new URL("app/page.tsx", root), "utf8"),
     readFile(new URL("app/rsvp-form.tsx", root), "utf8"),
     readFile(new URL("app/layout.tsx", root), "utf8"),
     readFile(new URL("lib/appwrite-server.ts", root), "utf8"),
-    readFile(new URL("app/api/event/route.ts", root), "utf8"),
     readFile(new URL("app/api/rsvp/route.ts", root), "utf8"),
     readFile(new URL(".env.example", root), "utf8"),
     readFile(new URL("appwrite.config.json", root), "utf8"),
     readFile(new URL("app/globals.css", root), "utf8"),
+    readFile(new URL("public/jamie-cindy-reception.ics", root), "utf8"),
   ]);
 
   assert.match(page, /Jamie/);
@@ -24,6 +24,18 @@ test("includes the complete Appwrite-backed RSVP experience", async () => {
   assert.match(css, /\/images\/glacial-till\.jpg/);
   assert.match(css, /\/images\/am-fm-band\.jpg/);
   assert.match(form, /Live music by/);
+  assert.match(form, /Glacial Till/);
+  assert.match(form, /344 S 2nd Rd, Bennet, NE 68317/);
+  assert.match(form, /google\.com\/maps\/search/);
+  assert.match(form, /Add to calendar/);
+  assert.match(form, /jamie-cindy-reception\.ics/);
+  assert.match(form, /A small request/);
+  assert.match(form, /bring no cards or gifts/);
+  assert.match(form, /look forward to sharing the evening with you/);
+  assert.match(form, /October 23, 2026 at 6:00/);
+  assert.doesNotMatch(form, /6:00 PM CST · 5 hours/);
+  assert.match(calendar, /DTSTART;TZID=America\/Chicago:20261023T180000/);
+  assert.match(calendar, /DTEND;TZID=America\/Chicago:20261023T230000/);
   assert.match(form, /AM\/FM/);
   assert.match(form, /light appetizers/);
   assert.match(form, /dancing all night long/);
@@ -52,19 +64,20 @@ test("includes the complete Appwrite-backed RSVP experience", async () => {
   assert.match(appwrite, /new TablesDB/);
   assert.match(appwrite, /upsertRow/);
   assert.match(appwrite, /rowId: data\.phone/);
-  assert.match(appwrite, /listRows/);
-  assert.match(eventRoute, /getReceptionDetails/);
+  assert.doesNotMatch(appwrite, /listRows|getReceptionDetails|reception_details/);
   assert.match(rsvpRoute, /createRsvpResponse/);
   assert.match(rsvpRoute, /normalizePhoneNumber/);
   assert.match(rsvpRoute, /attendance === "not_attending" \? 0/);
   assert.match(envExample, /RSVP_APPWRITE_API_KEY/);
+  assert.doesNotMatch(envExample, /RSVP_APPWRITE_RECEPTION_TABLE_ID/);
   assert.match(config, /6a0b4638002a71c2b8ec/);
   assert.match(config, /numberAttending/);
-  assert.doesNotMatch(appwrite + eventRoute + rsvpRoute, /cloudflare:workers|D1Database|drizzle/i);
+  assert.doesNotMatch(appwrite + rsvpRoute, /cloudflare:workers|D1Database|drizzle/i);
   assert.doesNotMatch(page + form + layout, /codex-preview|react-loading-skeleton/i);
 
   await access(new URL("public/og.jpg", root));
   await access(new URL("public/images/glacial-till.jpg", root));
   await access(new URL("public/images/am-fm-band.jpg", root));
+  await access(new URL("public/jamie-cindy-reception.ics", root));
   await access(new URL(".next/BUILD_ID", root));
 });

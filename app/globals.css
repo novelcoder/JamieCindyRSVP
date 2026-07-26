@@ -193,7 +193,7 @@ input[type="radio"] {
   gap: clamp(1rem, 3vw, 2.4rem);
   margin-top: 2rem;
   color: #f7f1e7;
-  font-size: 0.72rem;
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -209,7 +209,7 @@ input[type="radio"] {
   color: var(--paper);
   background: rgb(27 35 27 / 0.28);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.7rem;
+  font-size: 2rem;
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -273,11 +273,147 @@ input[type="radio"] {
   white-space: pre-line;
 }
 
+.venue-actions {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.venue-map-link {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.venue-map-link address {
+  transition: color 160ms ease;
+}
+
+.venue-map-link small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--clay);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.venue-map-link:hover address {
+  color: var(--clay);
+}
+
+.venue-map-link:focus-visible {
+  border-radius: 0.15rem;
+  outline: 3px solid rgb(182 109 80 / 0.35);
+  outline-offset: 5px;
+}
+
+.calendar-link {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.calendar-link time,
+.calendar-action {
+  display: block;
+}
+
+.calendar-link time {
+  color: #5d685d;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.calendar-action {
+  margin-top: 0.2rem;
+  color: var(--clay);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.calendar-link:hover time {
+  color: var(--clay);
+}
+
+.calendar-link:focus-visible {
+  border-radius: 0.15rem;
+  outline: 3px solid rgb(182 109 80 / 0.35);
+  outline-offset: 5px;
+}
+
+.calendar-icon {
+  position: relative;
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: 0 0 auto;
+  place-items: end center;
+  margin-top: 0.05rem;
+  padding-bottom: 0.12rem;
+  border: 2px solid var(--clay);
+  border-radius: 0.25rem;
+  color: var(--clay);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.calendar-icon::before {
+  position: absolute;
+  height: 0.3rem;
+  inset: 0.18rem -2px auto;
+  border-bottom: 2px solid var(--clay);
+  content: "";
+}
+
+.calendar-icon::after {
+  content: "23";
+}
+
+.map-pin {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  rotate: -45deg;
+  border: 2px solid var(--clay);
+  border-radius: 50% 50% 50% 0;
+}
+
+.map-pin::after {
+  position: absolute;
+  width: 0.28rem;
+  height: 0.28rem;
+  inset: 50% auto auto 50%;
+  border-radius: 50%;
+  background: var(--clay);
+  content: "";
+  translate: -50% -50%;
+}
+
 .details-rule {
   width: 2rem;
   height: 1px;
   margin: 2rem 0;
   background: var(--sage);
+}
+
+.guest-request > p:not(.section-label) {
+  margin: 0.65rem 0 0;
+  color: #5d685d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.65;
 }
 
 .celebration-note {
@@ -490,6 +626,15 @@ footer {
     text-align: center;
   }
 
+  .venue-actions {
+    justify-items: center;
+  }
+
+  .venue-map-link,
+  .calendar-link {
+    text-align: left;
+  }
+
   .details-rule {
     margin-inline: auto;
   }
@@ -502,7 +647,7 @@ footer {
 
   .event-date {
     gap: 0.7rem;
-    font-size: 0.62rem;
+    font-size: 0.78rem;
     letter-spacing: 0.1em;
   }
 
