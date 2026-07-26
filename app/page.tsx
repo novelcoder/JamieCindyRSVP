@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { RsvpForm } from "./rsvp-form";
 
 export default function Home() {
@@ -19,6 +20,31 @@ export default function Home() {
             <span>6:00 PM</span>
           </div>
         </header>
+
+        <section className="couple-gallery" aria-label="Jamie and Cindy photos">
+          <figure>
+            <Image
+              src="/images/jamie-cindy-adventure.png"
+              alt="Jamie and Cindy smiling together at The Beach Bar"
+              width={1445}
+              height={1088}
+              sizes="(max-width: 720px) 100vw, 50vw"
+              priority
+            />
+            <figcaption>Jamie and Cindy on Adventure</figcaption>
+          </figure>
+          <figure>
+            <Image
+              src="/images/jamie-cindy-capitol.jpg"
+              alt="Jamie kissing Cindy’s forehead inside the Wisconsin State Capitol"
+              width={3600}
+              height={2400}
+              sizes="(max-width: 720px) 100vw, 50vw"
+              priority
+            />
+            <figcaption>Jamie and Cindy</figcaption>
+          </figure>
+        </section>
 
         <div className="flourish" aria-hidden="true">
           <span />
