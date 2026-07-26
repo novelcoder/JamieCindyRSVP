@@ -112,7 +112,7 @@ export function RsvpForm() {
         </p>
       </aside>
 
-      <section className="form-card" aria-labelledby="rsvp-title">
+      <section className="form-card" id="rsvp-form" aria-labelledby="rsvp-title">
         {status === "success" ? (
           <div className="success-panel" role="status">
             <span className="success-mark" aria-hidden="true">✓</span>
