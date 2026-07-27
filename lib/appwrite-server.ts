@@ -54,6 +54,32 @@ export async function getReceptionDetails() {
   };
 }
 
+export async function getTotalAttending() {
+  const tables = getTables();
+  const pageSize = 100;
+  let offset = 0;
+  let total = 0;
+
+  while (true) {
+    const result = await tables.listRows<RsvpResponseRow>({
+      databaseId,
+      tableId: responsesTableId,
+      queries: [Query.select(["numberAttending"]), Query.limit(pageSize), Query.offset(offset)],
+      total: false,
+      ttl: 0,
+    });
+
+    for (const row of result.rows) {
+      total += row.numberAttending ?? 0;
+    }
+
+    if (result.rows.length < pageSize) break;
+    offset += pageSize;
+  }
+
+  return total;
+}
+
 export async function createRsvpResponse(data: {
   firstName: string;
   lastName: string;
