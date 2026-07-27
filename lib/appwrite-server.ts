@@ -1,6 +1,6 @@
 import "server-only";
 
-import { Client, Models, TablesDB } from "node-appwrite";
+import { Client, Models, Query, TablesDB } from "node-appwrite";
 
 const endpoint = process.env.RSVP_APPWRITE_ENDPOINT || "https://sfo.cloud.appwrite.io/v1";
 const projectId = process.env.RSVP_APPWRITE_PROJECT_ID || "6a0b4638002a71c2b8ec";
@@ -28,6 +28,32 @@ function getTables() {
     .setKey(apiKey);
 
   return new TablesDB(client);
+}
+
+export async function getTotalAttending() {
+  const tables = getTables();
+  const pageSize = 100;
+  let offset = 0;
+  let total = 0;
+
+  while (true) {
+    const result = await tables.listRows<RsvpResponseRow>({
+      databaseId,
+      tableId: responsesTableId,
+      queries: [Query.select(["numberAttending"]), Query.limit(pageSize), Query.offset(offset)],
+      total: false,
+      ttl: 0,
+    });
+
+    for (const row of result.rows) {
+      total += row.numberAttending ?? 0;
+    }
+
+    if (result.rows.length < pageSize) break;
+    offset += pageSize;
+  }
+
+  return total;
 }
 
 export async function createRsvpResponse(data: {
